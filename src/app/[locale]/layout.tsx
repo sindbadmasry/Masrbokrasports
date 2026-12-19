@@ -92,7 +92,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={fontVariables}>
+    <html lang={locale} dir={dirOf(locale)} data-scroll-behavior="smooth" className={fontVariables}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: themeCss }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(orgLd)} />

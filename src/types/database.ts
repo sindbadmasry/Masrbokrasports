@@ -819,7 +819,10 @@ isOneToOne: false
                 }
           }
           Functions: {
-            "can_upload_media":
+            "audit_entities":
+{ Args: Record<PropertyKey, never>; Returns: string[]
+                           },
+"can_upload_media":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "cast_vote":
@@ -840,6 +843,11 @@ isOneToOne: false
 "increment_news_views":
 { Args: { "p_news_id": string }; Returns: undefined
                            },
+"match_score_from_events":
+{ Args: { "p_match_id": string }; Returns: {
+              "away": number,"home": number
+            }[]
+                           },
 "my_permissions":
 { Args: Record<PropertyKey, never>; Returns: string[]
                            },
@@ -850,6 +858,9 @@ isOneToOne: false
                            },
 "purge_demo_data":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"replace_match_lineup":
+{ Args: { "p_match_id": string,"p_rows": Json,"p_team_id": string }; Returns: number
                            },
 "set_current_season":
 { Args: { "p_season_id": string }; Returns: undefined
