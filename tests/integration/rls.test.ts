@@ -93,6 +93,13 @@ suite("RLS, RBAC and integrity (integration)", () => {
       expect((await anon.rpc("purge_demo_data")).error).not.toBeNull();
     });
 
+    it("cannot self-register an account", async () => {
+      const client = createClient(URL, ANON, opts);
+      const { data, error } = await client.auth.signUp({ email: `it-signup-${tag}@example.com`, password: `It-${randomUUID()}` });
+      if (data.user) created.push(data.user.id);
+      expect(error).not.toBeNull();
+    });
+
     it("cannot upload files", async () => {
       const { error } = await anon.storage.from("media").upload(`it/${tag}.png`, new Blob([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], { type: "image/png" }));
       expect(error).not.toBeNull();
@@ -128,6 +135,19 @@ suite("RLS, RBAC and integrity (integration)", () => {
       expect(own.error !== null || (own.data ?? []).length === 0).toBe(true);
       const selfAdmin = await admin.from("profiles").update({ is_active: false }).eq("id", adminId).select();
       expect(selfAdmin.error?.message).toMatch(/own role or status/i);
+    });
+
+    it("super admin permissions cannot be removed, other roles can be edited", async () => {
+      const lock = await admin.from("role_permissions").delete().match({ role_key: "super_admin", permission_key: "users.manage" });
+      expect(lock.error?.message).toMatch(/super admin role/i);
+      const { count } = await service.from("role_permissions").select("*", { count: "exact", head: true }).eq("role_key", "super_admin");
+      const { count: all } = await service.from("permissions").select("*", { count: "exact", head: true });
+      expect(count).toBe(all);
+
+      const grant = await admin.from("role_permissions").insert({ role_key: "news_editor", permission_key: "media.manage" });
+      expect(grant.error).toBeNull();
+      const revoke = await admin.from("role_permissions").delete().match({ role_key: "news_editor", permission_key: "media.manage" });
+      expect(revoke.error).toBeNull();
     });
 
     it("permissions are reported per role", async () => {

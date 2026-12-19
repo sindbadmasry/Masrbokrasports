@@ -10,6 +10,9 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  // Baseline CSP: blocks plugins, <base> hijacking, foreign form targets and framing by other sites.
+  // Stored HTML is sanitized server-side, which is the primary XSS defence.
+  { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
 ];
 
 const nextConfig: NextConfig = {

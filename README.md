@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FOOTBALL SPORTS MEDIA PLATFORM
 
-## Getting Started
+منصة إعلامية رياضية متكاملة لنادي كرة قدم: موقع عام ثنائي اللغة (العربية RTL / الإنجليزية LTR) بتصميم بث رياضي داكن، ولوحة تحكم كاملة بصلاحيات حسب الدور، وقاعدة بيانات Supabase محمية بـ Row Level Security.
 
-First, run the development server:
+> هوية الفريق (الاسم، الشعار، الألوان، الخط، القائمة، أقسام الرئيسية، بيانات التواصل، SEO) تُدار بالكامل من **لوحة التحكم ← الإعدادات** دون تعديل الكود.
+
+## المزايا
+
+| الجزء | ما يتضمنه |
+|---|---|
+| الرئيسية | سلايدر أخبار، شريط مباريات، المباراة القادمة مع عدّ تنازلي، آخر نتيجة، الترتيب، أبرز اللاعبين، الوسائط، الاستطلاع، الرعاة — الأقسام قابلة للترتيب والإخفاء |
+| الأخبار | تصنيفات، وسوم، مسودة/نشر/جدولة/أرشفة، خبر عاجل ومميز، محرر نصوص غني، فيديو، مشاركة، أخبار ذات صلة، تعليقات بمراجعة، عداد مشاهدات، بحث، RSS |
+| مركز المباريات | حالات المباراة (مجدولة، مباشرة، استراحة، انتهت، مؤجلة، ملغاة)، التشكيلة على أرض الملعب، الأحداث الزمنية، الإحصائيات، تحديث تلقائي أثناء البث |
+| الفريق | لاعبون بملفات وإحصائيات واختبارات بدنية، جهاز فني وإداري |
+| البطولات | مواسم، بطولات دوري/كأس، **ترتيب محسوب تلقائيًا** من النتائج مع معايير فك تعادل قابلة للضبط وإمكانية الإدخال اليدوي |
+| الإحصائيات | هدافون، صانعو أهداف، بطاقات، دقائق، تقييم، أداء الفريق — رسوم Recharts مع بديل جدولي |
+| المركز الإعلامي | صور وفيديو (YouTube/Vimeo/ملفات)، تصنيف حسب النوع والموسم. لا يوجد بث مباشر وهمي: رابط البث يظهر فقط عند إدخاله |
+| الأكاديمية | الفئات، جدول التدريب، البرامج، طلبات الالتحاق |
+| التاريخ | خط زمني، بطولات، أساطير |
+| التفاعل | استطلاعات بتصويت واحد لكل زائر، تعليقات بمراجعة، إشعارات، نشرة بريدية، نموذج تواصل — مع حماية من السبام وتكرار التصويت |
+| لوحة التحكم | CRUD كامل لكل الموارد، مدير المباراة المباشرة، ترتيب البطولة، المستخدمون والأدوار ومصفوفة الصلاحيات، سجل التدقيق، الإعدادات، رفع وسائط آمن، حذف البيانات التجريبية |
+
+## التقنيات
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide · Supabase (Postgres + Auth + Storage) · Recharts · React Hook Form · Zod · TipTap · Vitest · Playwright
+
+## التشغيل محليًا
+
+المتطلبات: Node.js 20+، Docker (لتشغيل Supabase محليًا).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local          # ثم ضع القيم من `npx supabase status`
+npm run db:start                    # يشغّل Supabase محليًا ويطبّق الهجرات والبيانات التجريبية
+npm run admin:create -- --email you@example.com --password 'Strong-Pass-2026' --role super_admin --name "اسمك"
+npm run dev                         # http://localhost:3000  ·  لوحة التحكم: /admin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## الأوامر
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| الأمر | الوظيفة |
+|---|---|
+| `npm run dev` / `build` / `start` | التطوير / البناء / تشغيل الإنتاج |
+| `npm run lint` / `typecheck` | فحص الكود والأنواع |
+| `npm test` | اختبارات الوحدات (Vitest) |
+| `npm run test:integration` | اختبارات أمان قاعدة البيانات (RLS والصلاحيات) على Supabase محلي |
+| `npm run test:e2e` | اختبارات المتصفح (Playwright) |
+| `npm run db:reset` | إعادة بناء قاعدة البيانات المحلية من الهجرات والبيانات التجريبية |
+| `npm run db:types` | توليد أنواع TypeScript من قاعدة البيانات |
+| `npm run admin:create` | إنشاء أو ترقية حساب مدير |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## البيانات التجريبية
 
-## Learn More
+البيانات الموجودة بعد التثبيت **تجريبية** (`is_demo = true`)، ويظهر شريط تنبيه بذلك في الموقع. احذفها من **لوحة التحكم ← الإعدادات ← البيانات التجريبية** قبل الإطلاق؛ لا يُحذف أي محتوى أدخلته أنت.
 
-To learn more about Next.js, take a look at the following resources:
+## التوثيق
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — البنية والمجلدات وتدفق البيانات
+- [docs/DATABASE.md](docs/DATABASE.md) — الجداول والعلاقات والصلاحيات وRLS
+- [docs/API.md](docs/API.md) — إجراءات الخادم والمسارات ودوال قاعدة البيانات
+- [docs/ADMIN_GUIDE.md](docs/ADMIN_GUIDE.md) — دليل استخدام لوحة التحكم
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — النشر على Supabase وVercel
+- [docs/TESTING.md](docs/TESTING.md) — الاختبارات وطريقة تشغيلها
