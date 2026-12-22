@@ -47,3 +47,6 @@ next-env.d.ts
 /playwright-report/
 /supabase/.temp/
 /supabase/.branches/
+
+# codespace admin credentials (generated)
+/.codespace-admin.txt

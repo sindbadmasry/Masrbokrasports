@@ -31,6 +31,17 @@
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide · Supabase (Postgres + Auth + Storage) · Recharts · React Hook Form · Zod · TipTap · Vitest · Playwright
 
+## الفتح من GitHub مباشرة (Codespaces)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/sindbadmasry/Masrbokrasports?ref=claude/gallant-dijkstra-ni09om)
+
+1. اضغط الزر أعلاه (أو **Code ← Codespaces ← Create codespace** مع اختيار الفرع الذي يحتوي الكود).
+2. انتظر الإعداد التلقائي (أول مرة 5–10 دقائق): يثبّت الحزم، يشغّل قاعدة البيانات بالبيانات التجريبية، وينشئ حساب مدير.
+3. يفتح الموقع تلقائيًا في تبويب جديد. إن لم يفتح: تبويب **PORTS** ← المنفذ 3000 ← أيقونة الكرة الأرضية.
+4. بيانات دخول لوحة التحكم تظهر في الطرفية ومحفوظة في الملف `.codespace-admin.txt`.
+
+الرابط خاص بك افتراضيًا (يتطلب تسجيل الدخول إلى GitHub). أوقف الـ Codespace عند الانتهاء لتوفير الساعات المجانية.
+
 ## التشغيل محليًا
 
 المتطلبات: Node.js 20+، Docker (لتشغيل Supabase محليًا).

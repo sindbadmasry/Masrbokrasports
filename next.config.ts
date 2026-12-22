@@ -4,6 +4,13 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "http://127.0.0.1:54
 const supabase = new URL(supabaseUrl);
 const isLocalSupabase = ["127.0.0.1", "localhost"].includes(supabase.hostname);
 
+// In a GitHub Codespace the browser reaches the app through a forwarded https host;
+// trust exactly that host (and nothing else) for Server Actions and dev assets.
+const codespaceHost =
+  process.env.CODESPACE_NAME && process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN
+    ? `${process.env.CODESPACE_NAME}-3000.${process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}`
+    : null;
+
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
@@ -41,8 +48,9 @@ const nextConfig: NextConfig = {
     ],
     dangerouslyAllowLocalIP: isLocalSupabase && process.env.NODE_ENV !== "production" ? true : undefined,
   },
+  allowedDevOrigins: codespaceHost ? [codespaceHost] : undefined,
   experimental: {
-    serverActions: { bodySizeLimit: "12mb" },
+    serverActions: { bodySizeLimit: "12mb", allowedOrigins: codespaceHost ? [codespaceHost] : undefined },
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
