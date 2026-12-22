@@ -34,14 +34,12 @@ jobs:
       - name: Start database and write .env.local
         run: bash scripts/codespace-setup.sh
 
-      - id: pages
-        uses: actions/configure-pages@v5
-
+      # Project pages live at https://<owner>.github.io/<repo>/
       - name: Build static site
         run: npm run build:static
         env:
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
