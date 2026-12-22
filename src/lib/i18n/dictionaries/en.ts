@@ -41,6 +41,8 @@ const en: Dictionary = {
     page: "Page",
     previous: "Previous",
     next: "Next",
+    staticBanner: "This is a static preview of the site. Forms, voting, search and filters work in the full version only.",
+    staticFormNotice: "This form works in the full version of the site only, not in this static preview.",
     demoBanner: "This platform currently shows sample demo data for preview only — it is not factual. It can be removed from the admin panel before launch.",
     home: "Home",
     away: "Away",

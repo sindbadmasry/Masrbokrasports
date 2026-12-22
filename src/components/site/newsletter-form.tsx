@@ -4,8 +4,20 @@ import { useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
 import { subscribeAction } from "@/app/actions/public";
 import { subscribeSchema } from "@/lib/validation/public";
+import { STATIC_PREVIEW } from "@/lib/static-preview";
 
 export function NewsletterForm({
+  locale,
+  labels,
+}: {
+  locale: "ar" | "en";
+  labels: { placeholder: string; submit: string; success: string; sending: string; staticNote: string };
+}) {
+  if (STATIC_PREVIEW) return <p role="note" className="text-sm text-muted">{labels.staticNote}</p>;
+  return <NewsletterFormLive locale={locale} labels={labels} />;
+}
+
+function NewsletterFormLive({
   locale,
   labels,
 }: {

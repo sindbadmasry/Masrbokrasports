@@ -1,5 +1,6 @@
 "use client";
 
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 import { useLocalStorage } from "@/lib/hooks/use-local-storage";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -95,7 +96,7 @@ export function SiteHeader({
       <div className="container-site flex h-16 items-center gap-4 lg:h-20">
         <Link href={`/${locale}`} className="flex shrink-0 items-center gap-3" aria-label={siteName}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={logoUrl} alt="" width={44} height={44} className="h-10 w-10 object-contain lg:h-12 lg:w-12" />
+          <img src={withBasePath(logoUrl)} alt="" width={44} height={44} className="h-10 w-10 object-contain lg:h-12 lg:w-12" />
           <span className="hidden max-w-44 text-base leading-tight font-black sm:block xl:max-w-36 xl:text-sm 2xl:max-w-48 2xl:text-lg">{siteName}</span>
         </Link>
 
@@ -119,9 +120,11 @@ export function SiteHeader({
         </nav>
 
         <div className="ms-auto flex items-center gap-1 xl:ms-0">
-          <Link href={`/${locale}/search`} className="grid h-10 w-10 place-items-center rounded-xl hover:bg-white/8" aria-label={labels.search}>
-            <Search size={20} />
-          </Link>
+          {!STATIC_PREVIEW && (
+            <Link href={`/${locale}/search`} className="grid h-10 w-10 place-items-center rounded-xl hover:bg-white/8" aria-label={labels.search}>
+              <Search size={20} />
+            </Link>
+          )}
           <div className="relative">
             <button
               type="button"

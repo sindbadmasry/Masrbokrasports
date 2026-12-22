@@ -4,6 +4,7 @@ import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 import { SocialLinks, type SocialMap } from "./social-links";
 import { NewsletterForm } from "./newsletter-form";
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 import type { NavItem } from "./header";
 
 export function SiteFooter({
@@ -35,7 +36,7 @@ export function SiteFooter({
         <div className="space-y-4">
           <Link href={`/${locale}`} className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={logoUrl} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
+            <img src={withBasePath(logoUrl)} alt="" width={56} height={56} className="h-14 w-14 object-contain" />
             <span className="text-lg font-black">{siteName}</span>
           </Link>
           {slogan && <p className="text-sm text-muted">{slogan}</p>}
@@ -103,9 +104,10 @@ export function SiteFooter({
               submit: dict.common.subscribe,
               success: dict.common.subscribed,
               sending: dict.common.sending,
+              staticNote: dict.common.staticFormNotice,
             }}
           />
-          <a href={`/feed.xml?lang=${locale}`} className="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-accent">
+          <a href={withBasePath(`/feed.xml?lang=${locale}`)} className="mt-4 inline-flex items-center gap-2 text-sm text-muted hover:text-accent">
             <Rss size={16} /> {dict.common.rss}
           </a>
         </div>
@@ -115,9 +117,11 @@ export function SiteFooter({
           <p>
             © {year} {siteName}. {dict.footer.rights}.
           </p>
-          <Link href="/admin/login" className="hover:text-fg" prefetch={false}>
-            {dict.footer.admin}
-          </Link>
+          {!STATIC_PREVIEW && (
+            <Link href="/admin/login" className="hover:text-fg" prefetch={false}>
+              {dict.footer.admin}
+            </Link>
+          )}
         </div>
       </div>
     </footer>

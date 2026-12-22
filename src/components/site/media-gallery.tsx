@@ -1,4 +1,5 @@
 "use client";
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -61,7 +62,7 @@ export function MediaGallery({
               className="group relative block aspect-square w-full overflow-hidden rounded-2xl border border-line bg-surface-2 text-start"
             >
               {item.thumb ? (
-                <Image src={item.thumb} alt={item.title} fill sizes="(min-width: 1024px) 25vw, 50vw" unoptimized={!item.optimized} className="object-cover transition duration-500 group-hover:scale-105" />
+                <Image src={withBasePath(item.thumb)} alt={item.title} fill sizes="(min-width: 1024px) 25vw, 50vw" unoptimized={STATIC_PREVIEW || !item.optimized} className="object-cover transition duration-500 group-hover:scale-105" />
               ) : (
                 <div className="absolute inset-0 bg-gradient-to-br from-brand/40 to-surface-3" />
               )}
@@ -110,7 +111,7 @@ export function MediaGallery({
             <div className="relative flex flex-1 items-center justify-center px-4 pb-6" onClick={(e) => e.target === e.currentTarget && close()}>
               {current.type === "image" ? (
                 <div className="relative h-full w-full max-w-6xl">
-                  <Image src={current.src} alt={current.title} fill sizes="100vw" unoptimized={!current.optimized} className="object-contain" />
+                  <Image src={withBasePath(current.src)} alt={current.title} fill sizes="100vw" unoptimized={STATIC_PREVIEW || !current.optimized} className="object-contain" />
                 </div>
               ) : current.embedUrl ? (
                 <iframe
@@ -121,7 +122,7 @@ export function MediaGallery({
                   allowFullScreen
                 />
               ) : current.directVideo ? (
-                <video src={current.src} controls autoPlay className="max-h-full w-full max-w-5xl rounded-xl" />
+                <video src={withBasePath(current.src)} controls autoPlay className="max-h-full w-full max-w-5xl rounded-xl" />
               ) : (
                 <a href={current.src} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-brand px-6 py-3 font-bold">
                   {labels.openOriginal}

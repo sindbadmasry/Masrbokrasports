@@ -22,7 +22,13 @@ const securityHeaders = [
   { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" },
 ];
 
+// Static preview build (GitHub Pages): see scripts/build-static.mjs.
+const staticPreview = process.env.NEXT_PUBLIC_STATIC_PREVIEW === "1";
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "") || undefined;
+
 const nextConfig: NextConfig = {
+  basePath,
+  trailingSlash: staticPreview,
   // The site is CMS-driven: pages use ISR (`revalidate`) and are invalidated on-demand by admin actions.
   cacheComponents: false,
   poweredByHeader: false,
@@ -46,6 +52,7 @@ const nextConfig: NextConfig = {
       },
       { protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" },
     ],
+    unoptimized: staticPreview,
     dangerouslyAllowLocalIP: isLocalSupabase && process.env.NODE_ENV !== "production" ? true : undefined,
   },
   allowedDevOrigins: codespaceHost ? [codespaceHost] : undefined,

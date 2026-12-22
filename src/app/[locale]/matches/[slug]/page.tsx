@@ -230,7 +230,7 @@ export default async function MatchPage({ params }: { params: Params }) {
               closed={poll.closed}
               showResults={poll.show_results}
               options={poll.options.map((o) => ({ id: o.id, label: o.player ? pick(o.player, "full_name", locale) : pick(o, "label", locale), image: o.player?.photo_url ?? null, votes: o.votes }))}
-              labels={{ ...dict.fan, error: dict.errors.server, rateLimited: dict.errors.rateLimited }}
+              labels={{ ...dict.fan, error: dict.errors.server, rateLimited: dict.errors.rateLimited, staticNote: dict.common.staticFormNotice }}
             />
           </section>
         )}

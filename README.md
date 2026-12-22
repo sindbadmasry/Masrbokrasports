@@ -31,6 +31,15 @@
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Framer Motion · Lucide · Supabase (Postgres + Auth + Storage) · Recharts · React Hook Form · Zod · TipTap · Vitest · Playwright
 
+## نسخة العرض الثابتة (GitHub Pages)
+
+نسخة مؤقتة للمشاهدة فقط تُنشر تلقائيًا على: **https://sindbadmasry.github.io/Masrbokrasports/**
+
+- تُبنى عند كل `push` عبر `.github/workflows/static-preview.yml` من البيانات التجريبية.
+- **تفعيل لمرة واحدة:** Settings ← Pages ← Build and deployment ← Source: **GitHub Actions**، ثم Actions ← «Static preview» ← Run workflow.
+- كل الصفحات العامة تعمل باللغتين، لكن النماذج والتصويت والبحث والتصفية ولوحة التحكم معطلة وعليها تنبيه، لأن الاستضافة الثابتة لا تشغّل خادمًا.
+- محليًا: `NEXT_PUBLIC_BASE_PATH=/Masrbokrasports npm run build:static` ثم مجلد `out/`.
+
 ## الفتح من GitHub مباشرة (Codespaces)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/sindbadmasry/Masrbokrasports?ref=claude/gallant-dijkstra-ni09om)

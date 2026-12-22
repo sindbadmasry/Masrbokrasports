@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Loader2, Vote } from "lucide-react";
 import { voteAction } from "@/app/actions/public";
 import { cn } from "@/lib/utils";
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 
 export interface PollOptionView {
   id: string;
@@ -27,11 +28,13 @@ export function PollWidget({
   options: PollOptionView[];
   closed: boolean;
   showResults: boolean;
-  labels: { vote: string; voted: string; alreadyVoted: string; closed: string; totalVotes: string; resultsHidden: string; error: string; rateLimited: string };
+  labels: { vote: string; voted: string; alreadyVoted: string; closed: string; totalVotes: string; resultsHidden: string; error: string; rateLimited: string; staticNote: string };
 }) {
   const [options, setOptions] = useState(initial);
   const [selected, setSelected] = useState<string | null>(null);
-  const [localStatus, setStatus] = useState<"idle" | "voted" | "already" | "closed" | "error" | "limited">(closed ? "closed" : "idle");
+  const [localStatus, setStatus] = useState<"idle" | "voted" | "already" | "closed" | "error" | "limited" | "static">(
+    STATIC_PREVIEW ? "static" : closed ? "closed" : "idle",
+  );
   const [pending, start] = useTransition();
   const [votedMarker, setVotedMarker] = useLocalStorage(`poll_voted_${pollId}`);
   const status = localStatus === "idle" && votedMarker ? "already" : localStatus;
@@ -93,7 +96,7 @@ export function PollWidget({
               <input type="radio" name={`poll-${pollId}`} value={o.id} checked={selected === o.id} onChange={() => setSelected(o.id)} className="relative accent-[var(--brand)]" />
               {o.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={o.image} alt="" width={36} height={36} className="relative h-9 w-9 rounded-full object-cover object-top" />
+                <img src={withBasePath(o.image)} alt="" width={36} height={36} className="relative h-9 w-9 rounded-full object-cover object-top" />
               )}
               <span className="relative flex-1 font-bold">{o.label}</span>
               {reveal && <span className="relative text-sm font-black tabular-nums">{pct}%</span>}
@@ -119,6 +122,7 @@ export function PollWidget({
             {status === "closed" && labels.closed}
             {status === "error" && labels.error}
             {status === "limited" && labels.rateLimited}
+            {status === "static" && labels.staticNote}
           </p>
         )}
         {reveal ? (

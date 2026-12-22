@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW, listPageSize } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,7 +31,7 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
   const page = Math.max(1, Number(sp.page) || 1);
 
   const [result, categories, tags, months] = await Promise.all([
-    searchNews({ page, category: sp.category, tag: sp.tag, q: sp.q, month: sp.month, pageSize: 12 }),
+    searchNews({ page, category: sp.category, tag: sp.tag, q: sp.q, month: sp.month, pageSize: listPageSize(12) }),
     getNewsCategories(),
     getNewsTags(),
     getNewsArchiveMonths(),
@@ -47,7 +48,7 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
   return (
     <>
       <PageHero title={dict.news.title} subtitle={dict.news.subtitle}>
-        <form action={`/${locale}/news`} method="get" role="search" className="mt-6 flex max-w-xl gap-2">
+        {!STATIC_PREVIEW && <form action={`/${locale}/news`} method="get" role="search" className="mt-6 flex max-w-xl gap-2">
           {sp.category && <input type="hidden" name="category" value={sp.category} />}
           <label htmlFor="news-q" className="sr-only">{dict.news.searchPlaceholder}</label>
           <input
@@ -60,12 +61,12 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
           <button type="submit" className="grid w-12 place-items-center rounded-xl bg-brand" aria-label={dict.nav.search}>
             <Search size={20} />
           </button>
-        </form>
+        </form>}
       </PageHero>
 
-      <div className="container-site grid gap-10 py-10 lg:grid-cols-[1fr_280px]">
+      <div className={cn("container-site grid gap-10 py-10", !STATIC_PREVIEW && "lg:grid-cols-[1fr_280px]")}>
         <div>
-          <nav aria-label={dict.news.categories} className="scrollbar-none mb-8 flex gap-2 overflow-x-auto pb-1">
+          {!STATIC_PREVIEW && <nav aria-label={dict.news.categories} className="scrollbar-none mb-8 flex gap-2 overflow-x-auto pb-1">
             <Link href={qs({ category: undefined, page: undefined })} className={cn("shrink-0 rounded-full border px-4 py-2 text-sm font-bold", !sp.category ? "border-brand bg-brand text-white" : "border-line hover:border-white/30")}>
               {dict.common.all}
             </Link>
@@ -78,7 +79,7 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
                 {pick(c, "name", locale)}
               </Link>
             ))}
-          </nav>
+          </nav>}
 
           {result.items.length === 0 ? (
             <EmptyState title={dict.news.empty} />
@@ -98,7 +99,7 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
           />
         </div>
 
-        <aside className="space-y-8">
+        {!STATIC_PREVIEW && <aside className="space-y-8">
           {tags.length > 0 && (
             <section>
               <h2 className="mb-3 font-black">{dict.news.tags}</h2>
@@ -133,7 +134,7 @@ export default async function NewsPage({ params, searchParams }: { params: Promi
               </ul>
             </section>
           )}
-        </aside>
+        </aside>}
       </div>
     </>
   );

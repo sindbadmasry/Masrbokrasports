@@ -10,6 +10,7 @@ import { Field, FormMessage, Honeypot, Input, Select, Textarea } from "@/compone
 import { academyApplicationAction, commentAction, contactAction } from "@/app/actions/public";
 import { academyApplicationSchema, commentSchema, contactSchema, type ActionResult } from "@/lib/validation/public";
 import type { Dictionary } from "@/lib/i18n";
+import { STATIC_PREVIEW } from "@/lib/static-preview";
 
 type Errors = Dictionary["errors"];
 
@@ -50,7 +51,7 @@ function useActionForm<S extends z.ZodType<Record<string, unknown>, Record<strin
   return { form, result, pending, submit, setResult };
 }
 
-export function ContactForm({ dict }: { dict: Dictionary }) {
+function ContactFormLive({ dict }: { dict: Dictionary }) {
   const { form, result, pending, submit } = useActionForm(contactSchema, contactAction, {
     name: "",
     email: "",
@@ -93,7 +94,7 @@ export function ContactForm({ dict }: { dict: Dictionary }) {
   );
 }
 
-export function AcademyApplicationForm({
+function AcademyApplicationFormLive({
   dict,
   groups,
 }: {
@@ -166,7 +167,7 @@ export function AcademyApplicationForm({
   );
 }
 
-export function CommentForm({ dict, newsId }: { dict: Dictionary; newsId: string }) {
+function CommentFormLive({ dict, newsId }: { dict: Dictionary; newsId: string }) {
   const { form, result, pending, submit } = useActionForm(commentSchema, commentAction, {
     news_id: newsId,
     author_name: "",
@@ -200,4 +201,21 @@ export function CommentForm({ dict, newsId }: { dict: Dictionary; newsId: string
       </Button>
     </form>
   );
+}
+
+/** Static preview builds cannot run server actions: show a clear note instead of a form that fails. */
+export function StaticFormNotice({ text }: { text: string }) {
+  return <p role="note" className="rounded-2xl border border-line bg-surface-2 p-5 text-sm text-muted">{text}</p>;
+}
+
+export function ContactForm(props: Parameters<typeof ContactFormLive>[0]) {
+  return STATIC_PREVIEW ? <StaticFormNotice text={props.dict.common.staticFormNotice} /> : <ContactFormLive {...props} />;
+}
+
+export function AcademyApplicationForm(props: Parameters<typeof AcademyApplicationFormLive>[0]) {
+  return STATIC_PREVIEW ? <StaticFormNotice text={props.dict.common.staticFormNotice} /> : <AcademyApplicationFormLive {...props} />;
+}
+
+export function CommentForm(props: Parameters<typeof CommentFormLive>[0]) {
+  return STATIC_PREVIEW ? <StaticFormNotice text={props.dict.common.staticFormNotice} /> : <CommentFormLive {...props} />;
 }

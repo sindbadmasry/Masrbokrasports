@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 import Image, { type ImageProps } from "next/image";
 import { isOptimizable } from "@/lib/images";
 
@@ -6,5 +7,5 @@ import { isOptimizable } from "@/lib/images";
  * unoptimized image for SVGs and arbitrary external URLs entered by admins.
  */
 export function AppImage({ src, alt, ...props }: Omit<ImageProps, "src"> & { src: string }) {
-  return <Image src={src} alt={alt} unoptimized={!isOptimizable(src)} {...props} />;
+  return <Image src={withBasePath(src)} alt={alt} unoptimized={STATIC_PREVIEW || !isOptimizable(src)} {...props} />;
 }

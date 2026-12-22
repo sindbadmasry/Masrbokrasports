@@ -15,7 +15,8 @@
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local --schema public > src/types/database.ts",
     "admin:create": "tsx scripts/create-admin.ts",
-    "test:integration": "SUPABASE_INTEGRATION=1 vitest run tests/integration"
+    "test:integration": "SUPABASE_INTEGRATION=1 vitest run tests/integration",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.22",

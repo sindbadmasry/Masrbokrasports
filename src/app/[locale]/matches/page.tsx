@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,7 +27,7 @@ export default async function MatchesPage({ params, searchParams }: { params: Pr
   const locale: Locale = raw;
   const dict = getDictionary(locale);
   const sp = await searchParams;
-  const view = sp.view === "results" ? "results" : sp.view === "all" ? "all" : "upcoming";
+  const view = STATIC_PREVIEW ? "all" : sp.view === "results" ? "results" : sp.view === "all" ? "all" : "upcoming";
 
   const [seasons, current, own] = await Promise.all([getSeasons(), getCurrentSeason(), getOwnTeam()]);
   const seasonId = seasons.find((s) => s.id === sp.season)?.id ?? current?.id;
@@ -59,7 +60,7 @@ export default async function MatchesPage({ params, searchParams }: { params: Pr
     <>
       <PageHero title={dict.nav.matches} subtitle={own ? pick(own, "name", locale) : undefined} />
       <div className="container-site py-10">
-        <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        {!STATIC_PREVIEW && <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div role="tablist" className="flex gap-1 rounded-2xl border border-line bg-surface p-1">
             {tabs.map((t) => (
               <Link
@@ -90,7 +91,7 @@ export default async function MatchesPage({ params, searchParams }: { params: Pr
             </select>
             <button type="submit" className="rounded-xl bg-surface-3 px-4 text-sm font-bold hover:bg-white/15">{dict.common.filter}</button>
           </form>
-        </div>
+        </div>}
 
         {matches.length === 0 ? (
           <EmptyState title={view === "results" ? dict.home.noResults : dict.home.noUpcoming} />

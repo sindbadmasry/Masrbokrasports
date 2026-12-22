@@ -32,6 +32,9 @@ ENV
   echo "✔ Wrote .env.local"
 fi
 
+# CI (static preview build) only needs the data, not an admin account.
+if [ -n "${CI:-}" ]; then exit 0; fi
+
 if [ ! -f .codespace-admin.txt ]; then
   password="Admin-$(node -e "process.stdout.write(require('crypto').randomBytes(6).toString('hex'))")-1"
   npm run -s admin:create -- --email admin@example.com --password "$password" --role super_admin --name "Admin"

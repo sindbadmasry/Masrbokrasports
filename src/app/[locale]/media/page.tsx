@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW, listPageSize } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,7 +33,7 @@ export default async function MediaPage({ params, searchParams }: { params: Prom
   const category = categories.includes(sp.category as Enums<"media_category">) ? (sp.category as Enums<"media_category">) : undefined;
   const type = sp.type === "image" || sp.type === "video" ? sp.type : undefined;
   const page = Math.max(1, Number(sp.page) || 1);
-  const [seasons, result] = await Promise.all([getSeasons(), listMedia({ type, category, seasonId: sp.season || undefined, page, pageSize: 24 })]);
+  const [seasons, result] = await Promise.all([getSeasons(), listMedia({ type, category, seasonId: sp.season || undefined, page, pageSize: listPageSize(24) })]);
 
   const href = (over: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
@@ -46,7 +47,7 @@ export default async function MediaPage({ params, searchParams }: { params: Prom
     <>
       <PageHero title={dict.media.title} subtitle={dict.media.subtitle} />
       <div className="container-site py-10">
-        <div className="mb-4 flex flex-wrap items-center gap-2">
+        {!STATIC_PREVIEW && <><div className="mb-4 flex flex-wrap items-center gap-2">
           <Link href={href({ type: undefined, page: undefined })} className={chip(!type)}>{dict.common.all}</Link>
           <Link href={href({ type: "image", page: undefined })} className={chip(type === "image")}>{dict.media.photos}</Link>
           <Link href={href({ type: "video", page: undefined })} className={chip(type === "video")}>{dict.media.videos}</Link>
@@ -68,7 +69,7 @@ export default async function MediaPage({ params, searchParams }: { params: Prom
               {dict.media.categories[c]}
             </Link>
           ))}
-        </nav>
+        </nav></>}
         {result.items.length === 0 ? (
           <EmptyState title={dict.media.empty} />
         ) : (

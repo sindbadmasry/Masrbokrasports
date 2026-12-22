@@ -281,7 +281,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               image: o.player?.photo_url ?? null,
               votes: o.votes,
             }))}
-            labels={{ ...dict.fan, error: dict.errors.server, rateLimited: dict.errors.rateLimited }}
+            labels={{ ...dict.fan, error: dict.errors.server, rateLimited: dict.errors.rateLimited, staticNote: dict.common.staticFormNotice }}
           />
         </div>
       </section>

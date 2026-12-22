@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -123,7 +124,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           </div>
         )}
         {!video && news.video_url && isDirectVideoFile(news.video_url) && (
-          <video src={news.video_url} controls className="mb-8 w-full rounded-2xl" preload="metadata" />
+          <video src={withBasePath(news.video_url)} controls className="mb-8 w-full rounded-2xl" preload="metadata" />
         )}
         <div className="prose-article" dangerouslySetInnerHTML={{ __html: content }} />
 

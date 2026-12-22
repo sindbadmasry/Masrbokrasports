@@ -1,4 +1,5 @@
 "use client";
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 
 import Link from "next/link";
 import Image from "next/image";
@@ -66,7 +67,7 @@ export function HeroSlider({
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
             {s.image ? (
-              <Image src={s.image} alt="" fill priority={index === 0} sizes="100vw" unoptimized={!s.imageOptimized} className="object-cover" />
+              <Image src={withBasePath(s.image)} alt="" fill priority={index === 0} sizes="100vw" unoptimized={STATIC_PREVIEW || !s.imageOptimized} className="object-cover" />
             ) : (
               <div className="absolute inset-0 bg-broadcast" />
             )}

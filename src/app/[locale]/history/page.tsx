@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Trophy } from "lucide-react";
@@ -104,7 +105,7 @@ export default async function HistoryPage({ params }: { params: Promise<{ locale
           </section>
         )}
 
-        {seasons.length > 0 && (
+        {seasons.length > 0 && !STATIC_PREVIEW && (
           <section>
             <SectionHeader title={dict.history.seasons} />
             <div className="flex flex-wrap gap-3">

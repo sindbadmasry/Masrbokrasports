@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW, withBasePath } from "@/lib/static-preview";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: locale === "ar" ? s.seo.description_ar : s.seo.description_en,
     keywords: s.seo.keywords,
     applicationName: name,
-    icons: { icon: s.identity.logo_url || "/brand/crest.svg" },
+    icons: { icon: withBasePath(s.identity.logo_url || "/brand/crest.svg") },
     alternates: {
       canonical: absoluteUrl(`/${locale}`),
       languages: { ar: absoluteUrl("/ar"), en: absoluteUrl("/en") },
@@ -101,6 +102,11 @@ export default async function LocaleLayout({
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:rounded-lg focus:bg-brand focus:px-4 focus:py-2">
           {dict.nav.skipToContent}
         </a>
+        {STATIC_PREVIEW && (
+          <div role="note" className="bg-surface-3 px-4 py-1.5 text-center text-xs font-bold text-white">
+            {dict.common.staticBanner}
+          </div>
+        )}
         {demo && (
           <div role="note" className="bg-accent px-4 py-1.5 text-center text-xs font-bold text-black">
             {dict.common.demoBanner}

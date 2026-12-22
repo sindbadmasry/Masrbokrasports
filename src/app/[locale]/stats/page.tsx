@@ -1,3 +1,4 @@
+import { STATIC_PREVIEW } from "@/lib/static-preview";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -126,13 +127,13 @@ export default async function StatsPage({ params, searchParams }: { params: Prom
   return (
     <>
       <PageHero title={dict.nav.stats} subtitle={pick(own, "name", locale)}>
-        <form method="get" className="mt-5 flex gap-2">
+        {!STATIC_PREVIEW && <form method="get" className="mt-5 flex gap-2">
           <label htmlFor="season" className="sr-only">{dict.common.season}</label>
           <select id="season" name="season" defaultValue={season?.id} className="rounded-xl border border-line bg-surface-2 px-3 py-2.5 text-sm">
             {seasons.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
           <button type="submit" className="rounded-xl bg-brand px-4 text-sm font-bold">{dict.common.filter}</button>
-        </form>
+        </form>}
       </PageHero>
 
       <div className="container-site space-y-14 py-12">
